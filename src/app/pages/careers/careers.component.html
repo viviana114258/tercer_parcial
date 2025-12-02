@@ -1,3 +1,50 @@
 <app-menu></app-menu>
 
-<p>careers works!</p>
+<div class="container">
+  <h2>Gestión de Sillas</h2>
+
+  <!-- Formulario -->
+  <div class="form-box">
+    <h3>{{ formData.id ? 'Actualizar Silla' : 'Crear Nueva Silla' }}</h3>
+
+    <label>Color:</label>
+    <input type="text" [(ngModel)]="formData.color" placeholder="Ingrese color">
+
+    <label>Material:</label>
+    <input type="text" [(ngModel)]="formData.material" placeholder="Ingrese material">
+
+    <label>Precio:</label>
+    <input type="number" [(ngModel)]="formData.precio" placeholder="Ingrese precio">
+
+    <label>Imagen URL:</label>
+    <input type="text" [(ngModel)]="formData.imagen" placeholder="Ingrese URL de imagen">
+
+    <div class="btn-group">
+      <button (click)="create()" [disabled]="formData.id">Crear</button>
+      <button (click)="update()" [disabled]="!formData.id">Actualizar</button>
+      <button class="btn-clear" (click)="clearForm()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- Lista de sillas -->
+  <h3>Listado de Sillas</h3>
+
+  <div class="items.length > 0; else emptyList">
+    <div class="card" *ngFor="let item of items">
+      <img [src]="item.imagen" alt="silla" class="item-img">
+
+      <div class="card-content">
+        <h4>{{ item.material }}</h4>
+        <p><strong>Color:</strong> {{ item.color }}</p>
+        <p><strong>Precio:</strong> {{ item.precio }}</p>
+
+        <button class="edit" (click)="edit(item)">Editar</button>
+        <button class="delete" (click)="remove(item.id)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyList>
+    <h2>No hay sillas registradas.</h2>
+  </ng-template>
+</div>

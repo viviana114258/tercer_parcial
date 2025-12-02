@@ -1,46 +1,45 @@
 <app-menu></app-menu>
 <div class="container">
+  <h2>Gestión de Sillas</h2>
 
-  <h2>Gestión de Sillas</h2>
+  <div class="form-box">
+    <h3>{{ formData.id ? 'Actualizar Silla' : 'Crear Nueva Silla' }}</h3>
 
-  
-  <div class="form-box">
-    <h3>{{ formData.id ? 'Actualizar Silla' : 'Crear Nueva Silla' }}</h3>
+    <label>Color:</label>
+    <input type="text" [(ngModel)]="formData.color">
 
-    <label>Color:</label>
-    <input type="text" [(ngModel)]="formData.color">
+    <label>Material:</label>
+    <input type="text" [(ngModel)]="formData.material">
 
-    <label>Material:</label>
-    <input type="text" [(ngModel)]="formData.material">
+    <label>Precio:</label>
+    <input type="number" [(ngModel)]="formData.precio">
 
-    <label>Precio:</label>
-    <input type="number" [(ngModel)]="formData.precio">
-    <label>Imagen URL:</label>
-    <input type="text" [(ngModel)]="formData.imagen">
+    <label>Imagen URL:</label>
+    <input type="text" [(ngModel)]="formData.imagen">
 
-    <button [hidden]="formData.id" (click)="create()">Crear</button>
-    <button [hidden]="!formData.id" (click)="update()">Actualizar</button>
-    
+        <label>ID Proveedor:</label>
+    <input type="number" [(ngModel)]="formData.idProveedor">
 
-    <button (click)="clearForm()">Limpiar</button>
-  </div>
+    <button *ngIf="!formData.id" (click)="create()">Crear</button>
+    <button *ngIf="formData.id" (click)="update()">Actualizar</button>
+    <button (click)="clearForm()">Limpiar</button>
+  </div>
 
+  <p>Lista de Sillas</p>
 
-<p>Lista de Sillas</p>
+  <div *ngIf="items.length > 0; else emptyList">
+    <div class="card" *ngFor="let item of items">
+      <img [src]="item.imagen" alt="silla" class="item-img">
+      <div class="card-content">
+        <h4>{{ item.material }}</h4>
+        <p>Color: {{ item.color }}</p>
+        <p>Precio: {{ item.precio | currency:'USD' }}</p>
+        <button (click)="edit(item)">Editar</button>
+      </div>
+    </div>
+  </div>
 
-@for (item of items; track item.name) {
-  <div class="card">
-    <img [src]="item.imagen" alt="sillas" style="width:100%">
-    <div class="container">
-      <h4><b>{{ item.material }}</b></h4>
-      <p>Color: {{ item.color }}</p>
-      <p>Precio: {{ item.precio }}</p>
-      <button (click)="edit(item)">Editar</button>
-      <button (click)="remove(item.id)">eliminar</button>
-    </div>
-  </div>
-} @empty {
-  <h2>No hay sillas registradas.</h2>
-}
-
-  
+  <ng-template #emptyList>
+    <h2>No hay sillas registradas.</h2>
+  </ng-template>
+</div>

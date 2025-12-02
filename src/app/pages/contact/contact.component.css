@@ -1,0 +1,156 @@
+/* Fondo general */
+body, .contact-container {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+}
+
+/* Contenedor principal */
+.contact-container {
+  width: 90%;
+  max-width: 800px;
+}
+
+/* Título principal */
+h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #fff;
+  text-shadow: 1px 1px 5px #ff7e5f;
+  margin-bottom: 30px;
+}
+
+/* Formulario */
+.contact-form {
+  background: linear-gradient(145deg, #ffffff, #ffefdb);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  margin-bottom: 40px;
+  transition: transform 0.2s;
+}
+
+.contact-form:hover {
+  transform: translateY(-5px);
+}
+
+/* Grupos de inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #ff7e5f; /* Labels en color */
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid #ff7e5f;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #fda085;
+  box-shadow: 0 0 8px rgba(253,160,133,0.5);
+}
+
+/* Textarea */
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Botones */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+/* Botón enviar */
+button[type="button"]:first-child {
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+}
+
+button[type="button"]:first-child:hover {
+  transform: scale(1.05);
+}
+
+/* Botón limpiar */
+button.btn-clear {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+}
+
+button.btn-clear:hover {
+  transform: scale(1.05);
+}
+
+/* Lista de proveedores */
+.proveedores-list {
+  margin-top: 20px;
+}
+
+.proveedores-list h3 {
+  text-align: center;
+  color: #fff;
+  text-shadow: 1px 1px 5px #2575fc;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.proveedores-list .card {
+  background: linear-gradient(135deg, #ffefba, #ffffff);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+
+.proveedores-list .card:hover {
+  transform: translateY(-3px);
+}
+
+.proveedores-list .card h4 {
+  margin: 0 0 10px 0;
+  color: #ff7e5f;
+}
+
+.proveedores-list .card p {
+  margin: 4px 0;
+  color: #555;
+}
+
+/* Mensaje cuando no hay proveedores */
+.no-proveedores {
+  text-align: center;
+  font-style: italic;
+  color: #fff;
+  font-size: 16px;
+  text-shadow: 1px 1px 5px #ff7e5f;
+}
